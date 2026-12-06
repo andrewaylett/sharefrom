@@ -38,7 +38,7 @@ describe('Worker Request Routing', () => {
   it('should return 400 for signaling request without session ID', async () => {
     const request = new Request('https://example.com/api/signal/connect');
     const env = {
-      SIGNALING_SERVER: {} as DurableObjectNamespace,
+      SIGNALING_SERVER: {} as unknown as DurableObjectNamespace,
       ASSETS: {} as Fetcher,
     };
 
@@ -52,7 +52,7 @@ describe('Worker Request Routing', () => {
     const mockResponse = new Response('<!DOCTYPE html>', { status: 200 });
     const request = new Request('https://example.com/');
     const env = {
-      SIGNALING_SERVER: {} as DurableObjectNamespace,
+      SIGNALING_SERVER: {} as unknown as DurableObjectNamespace,
       ASSETS: {
         fetch: vi.fn().mockResolvedValue(mockResponse),
       } as unknown as Fetcher,
