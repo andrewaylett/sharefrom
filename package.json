@@ -34,7 +34,7 @@
     "wrangler": "4.77.0"
   },
   "dependencies": {
-    "@plausible-analytics/tracker": "0.4.4",
+    "@plausible-analytics/tracker": "0.4.7",
     "@types/qrcode": "1.5.6",
     "qrcode": "1.5.4"
   }
