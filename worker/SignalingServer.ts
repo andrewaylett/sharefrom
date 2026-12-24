@@ -164,7 +164,7 @@ export class SignalingServer {
       // Relay message to the other peer
       const targetWs = sender === 'laptop' ? session.phoneWs : session.laptopWs;
 
-      if (targetWs && targetWs.readyState === WebSocket.READY_STATE_OPEN) {
+      if (targetWs?.readyState === WebSocket.READY_STATE_OPEN) {
         targetWs.send(data);
       }
     } catch (error) {
@@ -185,7 +185,7 @@ export class SignalingServer {
 
     // Notify the other peer
     const otherWs = role === 'laptop' ? session.phoneWs : session.laptopWs;
-    if (otherWs && otherWs.readyState === WebSocket.READY_STATE_OPEN) {
+    if (otherWs?.readyState === WebSocket.READY_STATE_OPEN) {
       otherWs.send(JSON.stringify({ type: 'peer-disconnected' }));
       otherWs.close(1000, 'Other peer disconnected');
     }
